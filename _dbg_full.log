@@ -1,0 +1,229 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/11/20 16:34:59 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://cwiki.apache.org/confluence/display/HADOOP2/WindowsProblems
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+C:\Users\markk\projects_imt\spark_final_presentation\.venv\Lib\site-packages\pyspark\testing\utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+26/11/20 16:35:00 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Spark 4.2.1
+root
+ |-- track_id: string (nullable = true)
+ |-- artists: string (nullable = true)
+ |-- album_name: string (nullable = true)
+ |-- track_name: string (nullable = true)
+ |-- popularity: integer (nullable = true)
+ |-- duration_ms: integer (nullable = true)
+ |-- explicit: boolean (nullable = true)
+ |-- danceability: double (nullable = true)
+ |-- energy: double (nullable = true)
+ |-- key: integer (nullable = true)
+ |-- loudness: double (nullable = true)
+ |-- mode: integer (nullable = true)
+ |-- speechiness: double (nullable = true)
+ |-- acousticness: double (nullable = true)
+ |-- instrumentalness: double (nullable = true)
+ |-- liveness: double (nullable = true)
+ |-- valence: double (nullable = true)
+ |-- tempo: double (nullable = true)
+ |-- time_signature: integer (nullable = true)
+ |-- track_genre: string (nullable = true)
+
+Linhas: 114,000  |  Colunas: 20
++----------------------+----------------------+-------------------------+-------------------------+----------+-----------+--------+------------+------+---+--------+----+-----------+------------+----------------+--------+-------+-------+--------------+-----------+
+|              track_id|               artists|               album_name|               track_name|popularity|duration_ms|explicit|danceability|energy|key|loudness|mode|speechiness|acousticness|instrumentalness|liveness|valence|  tempo|time_signature|track_genre|
++----------------------+----------------------+-------------------------+-------------------------+----------+-----------+--------+------------+------+---+--------+----+-----------+------------+----------------+--------+-------+-------+--------------+-----------+
+|5SuOikwiRyPMVoIQDJUgSV|           Gen Hoshino|                   Comedy|                   Comedy|        73|     230666|   false|       0.676| 0.461|  1|  -6.746|   0|      0.143|      0.0322|         1.01E-6|   0.358|  0.715| 87.917|             4|   acoustic|
+|4qPNDBW1i3p13qLCt0Ki3A|          Ben Woodward|         Ghost (Acoustic)|         Ghost - Acoustic|        55|     149610|   false|        0.42| 0.166|  1| -17.235|   1|     0.0763|       0.924|         5.56E-6|   0.101|  0.267| 77.489|             4|   acoustic|
+|1iJBSr7s7jYXzM8EGcbK5b|Ingrid Michaelson;ZAYN|           To Begin Again|           To Begin Again|        57|     210826|   false|       0.438| 0.359|  0|  -9.734|   1|     0.0557|        0.21|             0.0|   0.117|   0.12| 76.332|             4|   acoustic|
+|6lfxq3CG4xtTiEg7opyCyx|          Kina Grannis|Crazy Rich Asians (Ori...|Can't Help Falling In ...|        71|     201933|   false|       0.266|0.0596|  0| -18.515|   1|     0.0363|       0.905|         7.07E-5|   0.132|  0.143| 181.74|             3|   acoustic|
+|5vjLSffimiIP26QG5WcN2K|      Chord Overstreet|                  Hold On|                  Hold On|        82|     198853|   false|       0.618| 0.443|  2|  -9.681|   1|     0.0526|       0.469|             0.0|  0.0829|  0.167|119.949|             4|   acoustic|
++----------------------+----------------------+-------------------------+-------------------------+----------+-----------+--------+------------+------+---+--------+----+-----------+------------+----------------+--------+-------+-------+--------------+-----------+
+only showing top 5 rows
++-------+------------+----------+----------+-----------+------------+----------------+----------+----------+----------+-----------+
+|summary|danceability|    energy|  loudness|speechiness|acousticness|instrumentalness|  liveness|   valence|     tempo|duration_ms|
++-------+------------+----------+----------+-----------+------------+----------------+----------+----------+----------+-----------+
+|  count|      114000|    114000|    114000|     114000|      114000|          114000|    114000|    114000|    114000|     114000|
+|   mean|  0.56680...|0.64138...|-8.2589...| 0.08465...|  0.31491...|      0.15604...|0.21355...|0.47406...|122.147...| 228029....|
+| stddev|  0.17354...|0.25152...|5.02933...| 0.10573...|  0.33252...|      0.30955...|0.19037...|0.25926...|29.9781...| 107297....|
+|    min|         0.0|       0.0|   -49.531|        0.0|         0.0|             0.0|       0.0|       0.0|       0.0|          0|
+|    max|       0.985|       1.0|     4.532|      0.965|       0.996|             1.0|       1.0|     0.995|   243.372|    5237295|
++-------+------------+----------+----------+-----------+------------+----------------+----------+----------+----------+-----------+
+
++---------+--------------+--------------+
+|n_generos|min_por_genero|max_por_genero|
++---------+--------------+--------------+
+|      114|          1000|          1000|
++---------+--------------+--------------+
+
+Valores nulos por coluna:
+-RECORD 0---------------
+ track_id         | 0   
+ artists          | 1   
+ album_name       | 1   
+ track_name       | 1   
+ popularity       | 0   
+ duration_ms      | 0   
+ explicit         | 0   
+ danceability     | 0   
+ energy           | 0   
+ key              | 0   
+ loudness         | 0   
+ mode             | 0   
+ speechiness      | 0   
+ acousticness     | 0   
+ instrumentalness | 0   
+ liveness         | 0   
+ valence          | 0   
+ tempo            | 0   
+ time_signature   | 0   
+ track_genre      | 0   
+
+track_id repetidos (mesma música em vários gêneros): 24,259
+C:\Users\markk\projects_imt\spark_final_presentation\.venv\Lib\site-packages\pyspark\sql\pandas\conversion.py:298: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+[pandas] gravado em data/dirty/spotify_tracks_dirty.csv
+Linhas no CSV sujo: 119,745
++----------------+-----+-------------+
+|          coluna|nulos|nao_numericos|
++----------------+-----+-------------+
+|    danceability| 6978|            0|
+|          energy| 3629|         9219|
+|        loudness| 3585|            0|
+|     speechiness| 3556|            0|
+|    acousticness| 3666|         9320|
+|instrumentalness| 3598|            0|
+|        liveness| 3685|            0|
+|         valence| 3588|         9266|
+|           tempo| 3448|          561|
+|     duration_ms| 3636|            0|
+|             key| 3667|            0|
+|            mode| 3629|            0|
+|  time_signature| 3628|            0|
++----------------+-----+-------------+
+
+Valores distintos de explicit:
++--------+-----+
+|explicit|count|
++--------+-----+
+|       0|21973|
+|       1| 1994|
+|   False|22043|
+|       N|21766|
+|    True| 2174|
+|       Y| 2049|
+|   false|21934|
+|      no|21781|
+|    true| 2042|
+|     yes| 1989|
++--------+-----+
+
+Exemplos de rótulos mal formatados:
++------------+
+| track_genre|
++------------+
+|       DANCE|
+|  SONGWRITER|
+|     latino |
+|       SALSA|
+|      BRAZIL|
+|       K-POP|
+|      GUITAR|
+|  power-pop |
++------------+
+only showing top 8 rows
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|generos_descartados                                                                                                                                                                                                                                                 |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|[afrobeat, anime, british, cantopop, children, chill, comedy, disco, disney, french, german, goth, guitar, happy, indian, iranian, j-dance, j-idol, kids, malay, mandopop, party, pop-film, romance, sad, show-tunes, spanish, study, swedish, turkish, world-music]|
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+C:\Users\markk\projects_imt\spark_final_presentation\.venv\Lib\site-packages\pyspark\sql\pandas\conversion.py:298: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+[pandas] gravado em data/clean/spotify_tracks_clean.parquet
++---------------------------------------+------+
+|etapa                                  |linhas|
++---------------------------------------+------+
+|CSV sujo                               |119745|
+|sem duplicatas exatas                  |113993|
+|com rótulo válido                      |112854|
+|com no máx. 3 features ausentes        |112782|
+|gênero mapeado em macrogênero          |82089 |
+|1 linha por música, rótulo sem conflito|55736 |
++---------------------------------------+------+
+
++--------+------------+------+--------+-----------+------------+----------------+--------+-------+-------+-----------+
+|    base|danceability|energy|loudness|speechiness|acousticness|instrumentalness|liveness|valence|  tempo|duration_ms|
++--------+------------+------+--------+-----------+------------+----------------+--------+-------+-------+-----------+
+|original|       0.567| 0.641|  -8.259|      0.085|       0.315|           0.156|   0.214|  0.474|122.148| 228029.153|
+|    suja|        1.72| 0.641|  -9.037|      0.085|       0.316|           0.156|   0.214|  0.474|120.903| 221501.732|
+|   limpa|       0.552| 0.653|  -8.635|      0.076|       0.304|           0.198|   0.221|  0.468|123.171| 234827.784|
++--------+------------+------+--------+-----------+------------+----------------+--------+-------+-------+-----------+
+
+Nulos que sobraram (serão imputados pelo Imputer do pipeline):
++------------+------+--------+-----------+------------+----------------+--------+-------+-----+-----------+----+----+--------------+--------+
+|danceability|energy|loudness|speechiness|acousticness|instrumentalness|liveness|valence|tempo|duration_ms| key|mode|time_signature|explicit|
++------------+------+--------+-----------+------------+----------------+--------+-------+-----+-----------+----+----+--------------+--------+
+|        1722|  1656|    1675|       1681|        1700|            1664|    1746|   1656| 2518|       1634|1719|1631|          1613|       0|
++------------+------+--------+-----------+------------+----------------+--------+-------+-----+-----------+----+----+--------------+--------+
+
++-------------------+-----+
+|macro_genre        |count|
++-------------------+-----+
+|Eletrônica         |14386|
+|Rock               |6829 |
+|Metal              |6234 |
+|Clássica / Ambiente|5372 |
+|Folk / Country     |4959 |
+|Pop                |4546 |
+|Brasileira         |4223 |
+|Jazz / Blues / Soul|3520 |
+|Latina             |2651 |
+|Reggae / Ska       |2011 |
+|Hip-Hop / R&B      |1005 |
++-------------------+-----+
+
+C:\Users\markk\projects_imt\spark_final_presentation\.venv\Lib\site-packages\pyspark\sql\pandas\conversion.py:298: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+C:\Users\markk\projects_imt\spark_final_presentation\_dbg_full.py:272: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.tight_layout(); plt.show()
++-------------------+------------+------+-----------+------------+----------------+--------+-------+
+|macro_genre        |danceability|energy|speechiness|acousticness|instrumentalness|liveness|valence|
++-------------------+------------+------+-----------+------------+----------------+--------+-------+
+|Brasileira         |0.6         |0.69  |0.07       |0.47        |0.0             |0.41    |0.66   |
+|Clássica / Ambiente|0.33        |0.26  |0.05       |0.79        |0.58            |0.21    |0.21   |
+|Eletrônica         |0.63        |0.75  |0.08       |0.12        |0.38            |0.19    |0.4    |
+|Folk / Country     |0.55        |0.48  |0.05       |0.54        |0.05            |0.18    |0.52   |
+|Hip-Hop / R&B      |0.7         |0.66  |0.13       |0.29        |0.01            |0.21    |0.59   |
+|Jazz / Blues / Soul|0.58        |0.55  |0.08       |0.41        |0.04            |0.21    |0.49   |
+|Latina             |0.63        |0.59  |0.08       |0.54        |0.06            |0.2     |0.68   |
+|Metal              |0.41        |0.89  |0.11       |0.03        |0.24            |0.26    |0.33   |
+|Pop                |0.6         |0.7   |0.07       |0.22        |0.03            |0.19    |0.57   |
+|Reggae / Ska       |0.68        |0.72  |0.13       |0.18        |0.02            |0.21    |0.67   |
+|Rock               |0.53        |0.68  |0.06       |0.24        |0.04            |0.21    |0.54   |
++-------------------+------------+------+-----------+------------+----------------+--------+-------+
+
+C:\Users\markk\projects_imt\spark_final_presentation\.venv\Lib\site-packages\pyspark\sql\pandas\conversion.py:298: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+C:\Users\markk\projects_imt\spark_final_presentation\_dbg_full.py:286: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.colorbar(); plt.tight_layout(); plt.show()
+treino: 44,671 músicas  |  teste: 11,065 músicas
+artistas em comum: 0
++-------------------+------------------+
+|macro_genre        |class_weight      |
++-------------------+------------------+
+|Eletrônica         |0.3561655849850903|
+|Rock               |0.7707344847219586|
+|Metal              |0.8316608642228138|
+|Clássica / Ambiente|0.9177401129943503|
+|Folk / Country     |1.016520650813517 |
+|Pop                |1.108049113233288 |
+|Brasileira         |1.1243078626799556|
+|Jazz / Blues / Soul|1.43905031892275  |
+|Latina             |1.80248557478917  |
+|Reggae / Ska       |2.519230769230769 |
+|Hip-Hop / R&B      |5.54024556616644  |
++-------------------+------------------+
+
+netlib-blas: JNI_OnLoad: dlopen(libopenblas.dll) failed: LoadLibrary failed
+Regressão logística: 78 s
