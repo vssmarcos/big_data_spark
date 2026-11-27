@@ -1,0 +1,8 @@
+pyspark==4.2.1
+pandas>=2.2,<3
+pyarrow
+numpy
+matplotlib
+jupyterlab
+ipykernel
+setuptools
