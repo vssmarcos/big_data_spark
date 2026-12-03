@@ -1,9 +1,17 @@
 # Music genre prediction with Spark ML
 
-PySpark notebook that predicts the macro-genre of a song (11 classes) from its audio features,
-comparing logistic regression and Random Forest. Main file: `spotify_genre_pipeline.ipynb`.
+PySpark project that predicts the macro-genre of a song (11 classes) from its audio features,
+comparing logistic regression and Random Forest. It is split into two pipelines, one notebook each:
 
-`spotify_genre_pipeline_executed.ipynb` is the same notebook already run, with all results saved.
+| Order | Notebook | What it does | Writes |
+|---|---|---|---|
+| 1 | `01_data_pipeline.ipynb` | downloads the dataset, injects dirt, cleans it, groups genres into macro-genres, explores | `data/dirty/…csv`, `data/clean/spotify_tracks_clean.parquet` |
+| 2 | `02_ml_pipeline.ipynb` | reads the clean Parquet, splits by artist, Spark ML pipeline + cross-validation, test evaluation, prediction | the model (`models/`, not on Windows) |
+
+Run them **in this order**: the second notebook only reads the clean Parquet written by the first.
+Once the clean file exists, `02_ml_pipeline.ipynb` can be rerun alone.
+
+`01_data_pipeline_executed.ipynb` and `02_ml_pipeline_executed.ipynb` are the same notebooks already run, with all results saved.
 
 ## Run with Docker (recommended)
 
@@ -16,14 +24,15 @@ docker run --rm -p 8888:8888 spotify-genre-spark
 
 The build takes a few minutes the first time and needs internet (it downloads Java and the Python libraries).
 
-Then open <http://localhost:8888> in a browser. The notebook opens directly.
-Use **Run > Run All Cells**. The run takes about 20–25 minutes.
+Then open <http://localhost:8888> in a browser. `01_data_pipeline.ipynb` opens directly.
+Use **Run > Run All Cells**, then open `02_ml_pipeline.ipynb` and do the same.
+TIMES_PLACEHOLDER
 
-- **Internet**: the notebook downloads the dataset (20 MB) from Hugging Face on the first run.
+- **Internet**: the first notebook downloads the dataset (20 MB) from Hugging Face on the first run.
 - **Memory**: Spark uses up to 4 GB. In Docker Desktop, give Docker at least 6 GB
   (Settings > Resources). To change Spark's limit, edit `spark.driver.memory` in the first code cell.
 - Results are not saved outside the container. To see them without running, open
-  `spotify_genre_pipeline_executed.ipynb`.
+  the two `*_executed.ipynb` notebooks.
 
 ## Run locally on Windows (without Docker)
 
@@ -37,15 +46,33 @@ python -m venv .venv
 .venv\Scripts\python.exe -m ipykernel install --sys-prefix --name python3
 ```
 
-Then double-click `executar.bat`. Jupyter opens in the browser.
+Then run the two pipelines **in order**, in PowerShell inside this folder. Each command runs one notebook
+from start to end, without opening a browser, and saves it with its results in a `*_executed.ipynb` copy:
 
-The run rewrites `data/dirty` and `data/clean`.
+```powershell
+$env:JUPYTER_PATH = "$PWD\.venv\share\jupyter"
+.venv\Scripts\python.exe -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=3600 --output 01_data_pipeline_executed.ipynb 01_data_pipeline.ipynb
+.venv\Scripts\python.exe -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=3600 --output 02_ml_pipeline_executed.ipynb 02_ml_pipeline.ipynb
+```
+
+The first line makes Jupyter use the kernel of this project (`.venv`), even if another Python on the computer
+also has a kernel called `python3`. If a notebook fails, the command stops and prints the cell with the error.
+
+To open the notebooks in JupyterLab instead, and run them cell by cell:
+
+```powershell
+$env:JUPYTER_PATH = "$PWD\.venv\share\jupyter"
+.venv\Scripts\python.exe -m jupyterlab 01_data_pipeline.ipynb 02_ml_pipeline.ipynb
+```
+
+The first notebook rewrites `data/dirty` and `data/clean`. They are the same on every run (fixed seed).
 
 ## Common problems
 
 | Message | What to do |
 |---|---|
-| `No module named 'pyspark'` | Jupyter opened another Python. Open it with `executar.bat` and repeat the kernel install |
+| `FileNotFoundError: … run 01_data_pipeline.ipynb first` | The clean Parquet does not exist yet: run the first notebook |
+| `No module named 'pyspark'` | Jupyter used another Python's kernel. Set `JUPYTER_PATH` as above and repeat the kernel install |
 | `OutOfMemoryError: Java heap space` | Close other programs, or give Docker more memory |
 | `JAVA_HOME is not set` or Java not found | Install a JDK and open a new terminal |
-| Warning about `winutils.exe` or `HADOOP_HOME` | Safe to ignore: on Windows the notebook writes data with pandas and keeps the model in memory |
+| Warning about `winutils.exe` or `HADOOP_HOME` | Safe to ignore: on Windows the notebooks write data with pandas and keep the model in memory |
