@@ -1,11 +1,11 @@
 model,params,cv_f1
-Logistic regression,"{'regParam': 0.0, 'elasticNetParam': 0.0}",0.46897540663526044
-Logistic regression,"{'regParam': 0.0, 'elasticNetParam': 0.5}",0.46897540663526044
-Logistic regression,"{'regParam': 0.01, 'elasticNetParam': 0.0}",0.46266412019067665
-Logistic regression,"{'regParam': 0.01, 'elasticNetParam': 0.5}",0.44578817405646265
-Logistic regression,"{'regParam': 0.1, 'elasticNetParam': 0.0}",0.4344011865846766
+Logistic regression,"{'regParam': 0.0, 'elasticNetParam': 0.0}",0.4689386559459505
+Logistic regression,"{'regParam': 0.0, 'elasticNetParam': 0.5}",0.4689386559459505
+Logistic regression,"{'regParam': 0.01, 'elasticNetParam': 0.0}",0.46265304953509084
+Logistic regression,"{'regParam': 0.01, 'elasticNetParam': 0.5}",0.44577495389748845
+Logistic regression,"{'regParam': 0.1, 'elasticNetParam': 0.0}",0.43438353173699773
 Logistic regression,"{'regParam': 0.1, 'elasticNetParam': 0.5}",0.2974641021103522
-Random Forest,"{'numTrees': 60, 'maxDepth': 10}",0.5131354465609296
-Random Forest,"{'numTrees': 60, 'maxDepth': 15}",0.5728441028927644
-Random Forest,"{'numTrees': 120, 'maxDepth': 10}",0.5141943573924227
-Random Forest,"{'numTrees': 120, 'maxDepth': 15}",0.5754707657811916
+Random Forest,"{'numTrees': 60, 'maxDepth': 10}",0.5137165114641432
+Random Forest,"{'numTrees': 60, 'maxDepth': 15}",0.571807885712759
+Random Forest,"{'numTrees': 120, 'maxDepth': 10}",0.5147781286897931
+Random Forest,"{'numTrees': 120, 'maxDepth': 15}",0.5746962770205332

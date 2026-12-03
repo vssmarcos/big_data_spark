@@ -1,4 +1,4 @@
 model,accuracy,f1,weightedPrecision,weightedRecall,top3_accuracy
 Baseline (always Electronic),0.27,0.115,0.073,0.27,0.533
 Logistic regression,0.455,0.457,0.49,0.455,0.697
-Random Forest,0.513,0.506,0.518,0.513,0.775
+Random Forest,0.518,0.512,0.526,0.518,0.769

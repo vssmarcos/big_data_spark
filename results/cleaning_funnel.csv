@@ -1,7 +1,7 @@
 step,rows
 dirty CSV,119745
-no exact duplicates,113991
-valid label,112852
-at most 3 missing features,112780
-genre mapped to a macro-genre,82087
+no exact duplicates,113993
+valid label,112854
+at most 3 missing features,112782
+genre mapped to a macro-genre,82089
 "1 row per song, no label conflict",55736

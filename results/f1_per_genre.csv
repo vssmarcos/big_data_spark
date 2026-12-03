@@ -1,12 +1,12 @@
 macro_genre,f1_logistic,f1_random_forest
-Classical / Ambient,0.704,0.74
-Electronic,0.672,0.72
-Metal,0.665,0.705
-Brazilian,0.409,0.455
-Folk / Country,0.404,0.45
-Latin,0.343,0.428
-Reggae / Ska,0.252,0.293
-Rock,0.215,0.271
-Pop,0.168,0.219
-Hip-Hop / R&B,0.153,0.192
-Jazz / Blues / Soul,0.124,0.187
+Classical / Ambient,0.704,0.749
+Electronic,0.672,0.723
+Metal,0.665,0.709
+Brazilian,0.409,0.46
+Folk / Country,0.404,0.457
+Latin,0.343,0.427
+Reggae / Ska,0.252,0.309
+Rock,0.215,0.28
+Pop,0.168,0.223
+Jazz / Blues / Soul,0.124,0.207
+Hip-Hop / R&B,0.153,0.184
