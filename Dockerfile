@@ -13,7 +13,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 # The two pipeline notebooks (and the executed copies with saved results)
 COPY *.ipynb ./
 
-EXPOSE 8888
+# 8888: JupyterLab | 4040-4041: Spark UI of each notebook while it runs
+EXPOSE 8888 4040 4041
 
 # The dataset (data/raw) is downloaded by the notebook on the first run
 CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root", \

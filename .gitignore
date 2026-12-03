@@ -17,3 +17,6 @@ derby.log
 
 # Segredos
 .env
+# Data and models: rebuilt by the notebooks (01 downloads the dataset), never committed
+data/
+models/

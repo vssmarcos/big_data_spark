@@ -6,12 +6,21 @@ comparing logistic regression and Random Forest. It is split into two pipelines,
 | Order | Notebook | What it does | Writes |
 |---|---|---|---|
 | 1 | `01_data_pipeline.ipynb` | downloads the dataset, injects dirt, cleans it, groups genres into macro-genres, explores | `data/dirty/…csv`, `data/clean/spotify_tracks_clean.parquet` |
-| 2 | `02_ml_pipeline.ipynb` | reads the clean Parquet, splits by artist, Spark ML pipeline + cross-validation, test evaluation, prediction | the model (`models/`, not on Windows) |
+| 2 | `02_ml_pipeline.ipynb` | reads the clean Parquet, splits by artist, Spark ML pipeline + cross-validation, test evaluation, prediction | `results/*.csv`, `figures/*.png`, the model (`models/`, not on Windows) |
 
 Run them **in this order**: the second notebook only reads the clean Parquet written by the first.
 Once the clean file exists, `02_ml_pipeline.ipynb` can be rerun alone.
 
 `01_data_pipeline_executed.ipynb` and `02_ml_pipeline_executed.ipynb` are the same notebooks already run, with all results saved.
+
+## Outputs
+
+| Folder | Content | In git |
+|---|---|---|
+| `results/` | small CSV tables: cleaning funnel, songs and profile per genre, cross-validation scores, test metrics (with the baseline), F1 per genre, feature importance | yes |
+| `figures/` | the charts of both notebooks (PNG) | yes |
+| `data/` | raw, dirty and clean data (43 MB): the first notebook downloads and rebuilds it | no |
+| `models/` | the saved Spark model (Linux/Docker only) | no |
 
 ## Run with Docker (recommended)
 
@@ -19,18 +28,20 @@ Only Docker is needed. No Java or Python install. In a terminal inside this fold
 
 ```bash
 docker build -t spotify-genre-spark .
-docker run --rm -p 8888:8888 spotify-genre-spark
+docker run --rm -p 8888:8888 -p 4040:4040 -p 4041:4041 spotify-genre-spark
 ```
 
 The build takes a few minutes the first time and needs internet (it downloads Java and the Python libraries).
 
 Then open <http://localhost:8888> in a browser. `01_data_pipeline.ipynb` opens directly.
 Use **Run > Run All Cells**, then open `02_ml_pipeline.ipynb` and do the same.
-TIMES_PLACEHOLDER
+On a laptop the first notebook takes about 3 minutes and the second about 15 (most of it is the Random Forest cross-validation).
 
 - **Internet**: the first notebook downloads the dataset (20 MB) from Hugging Face on the first run.
 - **Memory**: Spark uses up to 4 GB. In Docker Desktop, give Docker at least 6 GB
   (Settings > Resources). To change Spark's limit, edit `spark.driver.memory` in the first code cell.
+- **Spark UI**: while a notebook is running, open <http://localhost:4040> to see its jobs, stages and cached data.
+  If the other notebook's Spark session is still open, the second one uses <http://localhost:4041>.
 - Results are not saved outside the container. To see them without running, open
   the two `*_executed.ipynb` notebooks.
 
@@ -66,6 +77,7 @@ $env:JUPYTER_PATH = "$PWD\.venv\share\jupyter"
 ```
 
 The first notebook rewrites `data/dirty` and `data/clean`. They are the same on every run (fixed seed).
+While a notebook runs, its Spark UI is at <http://localhost:4040> (or 4041 if another Spark session is open).
 
 ## Common problems
 
