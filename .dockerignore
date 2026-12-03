@@ -1,0 +1,10 @@
+.git
+.venv
+data
+models
+.ipynb_checkpoints
+_debug.py
+_dbg_full.py
+_dbg_full.log
+executar.bat
+README.md
