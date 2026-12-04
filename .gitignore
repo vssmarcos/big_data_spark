@@ -1,4 +1,4 @@
-# Ambiente virtual
+# virtual environment
 venv/
 .venv/
 env/
@@ -15,8 +15,15 @@ spark-warehouse/
 metastore_db/
 derby.log
 
-# Segredos
+# secrets
 .env
-# Data and models: rebuilt by the notebooks (01 downloads the dataset), never committed
+
+# data and models: the notebooks make them again (01 downloads the dataset)
 data/
 models/
+
+# results of the Docker command in the README
+docker_out/
+
+# LaTeX sources of the report (only the PDF goes in git)
+*.zip

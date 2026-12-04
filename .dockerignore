@@ -1,6 +1,12 @@
 .git
 .venv
+.ipynb_checkpoints
 data
 models
-.ipynb_checkpoints
+results
+figures
+report
+docker_executed
+docker_out
+*.zip
 README.md
