@@ -27,3 +27,7 @@ docker_out/
 
 # LaTeX sources of the report (only the PDF goes in git)
 *.zip
+
+# outputs of the notebooks (tables and charts), made again on every run
+results/
+figures/

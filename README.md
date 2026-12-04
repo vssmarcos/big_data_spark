@@ -22,11 +22,8 @@ The report is in [`report/BigDataSpark_report.pdf`](report/BigDataSpark_report.p
 01_data_pipeline.ipynb      pipeline 1: data (run first)
 02_ml_pipeline.ipynb        pipeline 2: machine learning
 Dockerfile, requirements.txt
-results/                    small CSV tables made by the notebooks
-figures/                    charts made by the notebooks
 docker_executed/            the two notebooks run in Docker, with their outputs (only to look at)
-report/                     the report (PDF) and screenshots of the Spark UI (report/spark_ui/)
-data/, models/              made when you run the notebooks (not in git)
+report/                     the report (PDF)
 ```
 
 ## Notebooks already executed
@@ -34,7 +31,7 @@ data/, models/              made when you run the notebooks (not in git)
 You can see all the results without running anything:
 
 - `01_data_pipeline.ipynb` and `02_ml_pipeline.ipynb` are saved with the results of our run on Windows.
-  These are the numbers in `results/`, `figures/` and in the report.
+  These are the numbers in the report.
 - `docker_executed/01_data_pipeline_executed.ipynb` and `docker_executed/02_ml_pipeline_executed.ipynb` are the
   same notebooks run in Docker (Linux). They are only to look at: to run, use the notebooks in the main folder.
 
@@ -44,12 +41,14 @@ so the rows are not in the same order.
 
 ## Outputs
 
-| Folder | Content | In git |
-|---|---|---|
-| `results/` | small CSV tables: cleaning funnel, songs and profile per genre, cross-validation scores, test metrics (with the baseline), F1 per genre, feature importance | yes |
-| `figures/` | the charts of both notebooks (PNG) | yes |
-| `data/` | raw, dirty and clean data (43 MB), made again by the first notebook | no |
-| `models/` | the saved Spark model (only on Linux/Docker) | no |
+These folders are made when you run the notebooks (they are not in git):
+
+| Folder | Content |
+|---|---|
+| `data/` | raw, dirty and clean data (43 MB) |
+| `results/` | small CSV tables: cleaning funnel, songs and profile per genre, cross-validation scores, test metrics (with the baseline), F1 per genre, feature importance |
+| `figures/` | the charts of both notebooks (PNG) |
+| `models/` | the saved Spark model (only on Linux/Docker) |
 
 ## Run with Docker (recommended)
 
@@ -71,7 +70,6 @@ On a laptop the first notebook takes about 3 minutes and the second one about 15
   To change it, edit `spark.driver.memory` in the first code cell.
 - **Spark UI**: while a notebook is running, open <http://localhost:4040> to see the jobs, stages and cached data.
   If the Spark session of the other notebook is still open, the second one goes to <http://localhost:4041>.
-  Screenshots from our run are in `report/spark_ui/`.
 - The results stay inside the container and are lost when it stops. Use the command below if you want to keep them.
 
 To run both notebooks without the browser and keep the results in a `docker_out` folder (PowerShell):
